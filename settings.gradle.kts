@@ -64,7 +64,7 @@ stonecutter {
 			match("1.21.4", "fabric", "forge", "neoforge")
 		}
 		else if (env("GRADLE_TEST") == "true") {
-			match("26.3", "fabric", "neoforge")
+			match("26.3", "fabric", "forge", "neoforge")
 		}
 		else if (env("GRADLE_ONLY_IMPORTANT_FABRIC") == "true") {
 			// Main Fabric versions, this is the recommended setting for development
@@ -102,6 +102,7 @@ stonecutter {
 			match("1.14", "fabric")
 		}
 		else if (env("GRADLE_ONLY_FORGE") == "true") {
+			match("26.3", "forge")
 			match("26.2", "forge")
 			match("26.1", "forge")
 
@@ -112,6 +113,7 @@ stonecutter {
 			match("1.21.4", "forge")
 		}
 		else if (env("GRADLE_ONLY_NEOFORGE") == "true") {
+			match("26.3", "neoforge")
 			match("26.2", "neoforge")
 			match("26.1", "neoforge")
 
@@ -151,7 +153,7 @@ stonecutter {
 			match("1.14", "fabric")
 			*/
 
-			match("26.3", "fabric", "neoforge")
+			match("26.3", "fabric", "forge", "neoforge")
 			match("26.2", "fabric", "forge", "neoforge")
 			match("26.1", "fabric", "forge", "neoforge")
 
@@ -166,10 +168,10 @@ stonecutter {
 			vcsVersion = "26.3-fabric"
 		}
 		else if (env("GRADLE_TEST") == "true") {
-			vcsVersion = "26.3-forge"
+			vcsVersion = "26.3-fabric"
 		}
 		else if (env("GRADLE_ONLY_FORGE") == "true") {
-			vcsVersion = "26.2-forge"
+			vcsVersion = "26.3-forge"
 		}
 		else if (env("GRADLE_ONLY_NEOFORGE") == "true") {
 			vcsVersion = "26.3-neoforge"
