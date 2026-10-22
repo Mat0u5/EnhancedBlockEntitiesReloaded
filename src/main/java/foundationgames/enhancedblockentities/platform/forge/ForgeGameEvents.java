@@ -1,6 +1,6 @@
 package foundationgames.enhancedblockentities.platform.forge;
 
-//? if forge {
+//? if forge && < 1.20 {
 
 /*import foundationgames.enhancedblockentities.Main;
 import foundationgames.enhancedblockentities.util.WorldUtil;
@@ -22,15 +22,11 @@ public final class ForgeGameEvents {
 		if (event.phase != TickEvent.Phase.END) return;
 
 		var level = event.world;
-	^///?} else if <= 1.20 {
-	/^@SubscribeEvent
+	^///?} else {
+	@SubscribeEvent
 	public static void onLevelTickPost(TickEvent.LevelTickEvent event) {
 		if (event.phase != TickEvent.Phase.END) return;
 
-		var level = event.level;
-	^///?} else {
-	@SubscribeEvent
-	public static void onLevelTickPost(TickEvent.LevelTickEvent.Post event) {
 		var level = event.level;
 	//?}
 

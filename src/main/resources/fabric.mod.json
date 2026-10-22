@@ -17,7 +17,7 @@
   "accessWidener": "aw/${sc_version}.accesswidener",
   "entrypoints": {
     "client": [
-      "foundationgames.enhancedblockentities.EnhancedBlockEntities"
+      "foundationgames.enhancedblockentities.platform.fabric.FabricClientEntrypoint"
     ],
     "modmenu": [
       "foundationgames.enhancedblockentities.config.gui.EBEModMenuPlugin"

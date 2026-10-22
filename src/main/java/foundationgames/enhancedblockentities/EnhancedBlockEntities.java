@@ -7,12 +7,17 @@ import foundationgames.enhancedblockentities.config.EBEConfig;
 import foundationgames.enhancedblockentities.util.EBEUtil;
 import foundationgames.enhancedblockentities.util.ResourceUtil;
 import foundationgames.enhancedblockentities.util.WorldUtil;
-//? if fabric {
-import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-//?}
+//? if fabric && < 1.20 {
+/*import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+*///?}
 //? if fabric {
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
+//?}
+//? if >= 1.20 {
+import com.google.auto.service.AutoService;
+import net.mat0u5.matlib.MatLib;
+import net.mat0u5.matlib.client.events.ClientLevelEvents;
+import net.mat0u5.matlib.client.services.MultiplatformClientModInitializer;
 //?}
 import foundationgames.enhancedblockentities.platform.Platform;
 import net.minecraft.client.Minecraft;
@@ -23,11 +28,12 @@ import org.apache.logging.log4j.Logger;
 
 import java.util.function.Consumer;
 
-//? if fabric {
-public final class EnhancedBlockEntities implements ClientModInitializer {
-//?} else {
+//? if < 1.20 {
 /*public final class EnhancedBlockEntities {
-*///?}
+*///?} else {
+@AutoService(MultiplatformClientModInitializer.class)
+public final class EnhancedBlockEntities implements MultiplatformClientModInitializer {
+//?}
     public static final String ID = "enhancedblockentities";
     public static final String NAMESPACE = "ebe";
     public static final Logger LOG = LogManager.getLogger("Enhanced Block Entities");
@@ -37,10 +43,17 @@ public final class EnhancedBlockEntities implements ClientModInitializer {
 
     public static final String API_V1 = "ebe_v1";
 
-    //? if fabric {
+    //? if >= 1.20 {
+    @Override
+    public void onRegister() {
+        initClient();
+    }
+
     @Override
     public void onInitializeClient() {
-        initClient();
+        LOG.info("Initializing {} client [{} {}] with MatLib [{}]", ID, MatLib.platform().loader().name(), MatLib.platform().mcVersion(), MatLib.MOD_VERSION);
+        EBESetup.applyRenderLayers();
+        ClientLevelEvents.TICK_ENTITIES.register(WorldUtil.EVENT_LISTENER::onEndTick);
         registerLoaderEvents();
     }
     //?}
@@ -64,13 +77,13 @@ public final class EnhancedBlockEntities implements ClientModInitializer {
         //foundationgames.enhancedblockentities.util.AutoTest.start();
     }
 
-    private static void registerLoaderEvents() {
+    public static void registerLoaderEvents() {
         //? if fabric {
         WorldRenderEvents.END.register(ctx -> SignRenderManager.endFrame());
         //?}
-        //? if fabric {
-        ClientTickEvents.END_WORLD_TICK.register(WorldUtil.EVENT_LISTENER::onEndTick);
-        //?}
+        //? if fabric && < 1.20 {
+        /*ClientTickEvents.END_WORLD_TICK.register(WorldUtil.EVENT_LISTENER::onEndTick);
+        *///?}
     }
 
     public static void reload(ReloadType type) {

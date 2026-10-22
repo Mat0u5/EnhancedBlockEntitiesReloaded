@@ -2,7 +2,8 @@ package foundationgames.enhancedblockentities.platform.forge;
 
 //? if forge {
 
-/*import foundationgames.enhancedblockentities.EnhancedBlockEntities;
+/*import foundationgames.enhancedblockentities.EBESetup;
+import foundationgames.enhancedblockentities.EnhancedBlockEntities;
 import foundationgames.enhancedblockentities.Main;
 import foundationgames.enhancedblockentities.config.gui.screen.EBEConfigScreen;
 //? if <= 1.16 {
@@ -22,7 +23,9 @@ import net.minecraftforge.fml.loading.FMLEnvironment;
 public class ForgeEntrypoint {
 
 	public ForgeEntrypoint() {
-		Main.onInitialize();
+		//? if < 1.20 {
+		/^Main.onInitialize();
+		^///?}
 
 		if (FMLEnvironment.dist.isClient()) {
 			//? if <= 1.16 {
@@ -36,7 +39,10 @@ public class ForgeEntrypoint {
 					() -> new ConfigScreenHandler.ConfigScreenFactory((mc, parent) -> new EBEConfigScreen(parent)));
 			//?}
 
-			EnhancedBlockEntities.initClient();
+			//? if < 1.20 {
+			/^EnhancedBlockEntities.initClient();
+			EBESetup.applyRenderLayers();
+			^///?}
 		}
 	}
 }

@@ -1,11 +1,17 @@
 package foundationgames.enhancedblockentities.event;
 
-import java.util.List;
+//? if < 1.20 {
+/*import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Function;
+*///?} else {
+import net.mat0u5.matlib.events.Event;
+import net.mat0u5.matlib.events.EventFactory;
+//?}
 
 public enum EBEEvents {;
-    public static final Event<Runnable> RESOURCE_RELOAD = new Event<>(callbacks -> () -> {
+    //? if < 1.20 {
+    /*public static final Event<Runnable> RESOURCE_RELOAD = new Event<>(callbacks -> () -> {
         for (var event : callbacks) {
             event.run();
         }
@@ -27,4 +33,8 @@ public enum EBEEvents {;
             return this.invoker;
         }
     }
+    *///?} else {
+    public static final Event<Runnable> RESOURCE_RELOAD = EventFactory.createClient(Runnable.class,
+            listeners -> () -> EventFactory.dispatch(listeners, Runnable::run));
+    //?}
 }

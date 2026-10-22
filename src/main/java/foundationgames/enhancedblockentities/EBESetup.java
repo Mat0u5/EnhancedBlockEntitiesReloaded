@@ -31,12 +31,16 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.ChestType;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.function.Function;
 
 public enum EBESetup {;
     private static final Set<Block> RENDER_LAYERS = new HashSet<>();
+    private static final List<Runnable> PENDING_RENDER_LAYERS = new ArrayList<>();
+    private static boolean renderLayersReady = false;
 
     public static void setupRRPChests() {
         EBEPack p = ResourceUtil.getPackForCompat();
@@ -327,22 +331,36 @@ public enum EBESetup {;
 
     private static void putCutoutMipped(Block block) {
         if (!RENDER_LAYERS.add(block)) return;
-
-        //? if fabric {
-        BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutoutMipped());
-        //?} else {
-        /*ItemBlockRenderTypes.setRenderLayer(block, RenderType.cutoutMipped());
-        *///?}
+        setRenderLayer(() -> {
+            //? if fabric {
+            BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutoutMipped());
+            //?} else {
+            /*ItemBlockRenderTypes.setRenderLayer(block, RenderType.cutoutMipped());
+            *///?}
+        });
     }
 
     private static void putCutout(Block block) {
         if (!RENDER_LAYERS.add(block)) return;
+        setRenderLayer(() -> {
+            //? if fabric {
+            BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutout());
+            //?} else {
+            /*ItemBlockRenderTypes.setRenderLayer(block, RenderType.cutout());
+            *///?}
+        });
+    }
 
-        //? if fabric {
-        BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutout());
-        //?} else {
-        /*ItemBlockRenderTypes.setRenderLayer(block, RenderType.cutout());
-        *///?}
+    // Forge and NeoForge only accept render layers once client loading has begun, which is later than EBE's setup runs on >= 1.20
+    private static synchronized void setRenderLayer(Runnable action) {
+        if (renderLayersReady) action.run();
+        else PENDING_RENDER_LAYERS.add(action);
+    }
+
+    public static synchronized void applyRenderLayers() {
+        renderLayersReady = true;
+        PENDING_RENDER_LAYERS.forEach(Runnable::run);
+        PENDING_RENDER_LAYERS.clear();
     }
 
     public static void setupChests() {
