@@ -16,9 +16,6 @@
   "environment": "*",
   "accessWidener": "aw/${sc_version}.accesswidener",
   "entrypoints": {
-    "client": [
-      "foundationgames.enhancedblockentities.EnhancedBlockEntities"
-    ],
     "modmenu": [
       "foundationgames.enhancedblockentities.config.gui.EBEModMenuPlugin"
     ]

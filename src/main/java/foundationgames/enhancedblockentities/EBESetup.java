@@ -44,12 +44,16 @@ import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.ChestType;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.function.Function;
 
 public enum EBESetup {;
     private static final Set<Block> RENDER_LAYERS = new HashSet<>();
+    private static final List<Runnable> PENDING_RENDER_LAYERS = new ArrayList<>();
+    private static boolean renderLayersReady = false;
     //? if >= 1.21.9 {
     private static final java.util.Map<Block, Integer> COPPER_CHEST_INDICES = new java.util.HashMap<>();
     //?}
@@ -393,37 +397,51 @@ public enum EBESetup {;
 
     private static void putCutoutMipped(Block block) {
         if (!RENDER_LAYERS.add(block)) return;
-
-        //? if fabric && <= 1.21.5 {
-        /*BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutoutMipped());
-        *///?} else if <= 1.21.5 {
-        /*ItemBlockRenderTypes.setRenderLayer(block, RenderType.cutoutMipped());
-        *///?}
-        //? if fabric && >= 1.21.6 && <= 1.21.9 {
-        /*BlockRenderLayerMap.putBlock(block, ChunkSectionLayer.CUTOUT_MIPPED);
-        *///?} else if >= 1.21.6 && <= 1.21.9 {
-        /*ItemBlockRenderTypes.setRenderLayer(block, ChunkSectionLayer.CUTOUT_MIPPED);
-        *///?}
-        //? if fabric && >= 1.21.11 && <= 1.21.11 {
-        /*BlockRenderLayerMap.putBlock(block, ChunkSectionLayer.CUTOUT);
-        *///?} else if >= 1.21.11 && <= 1.21.11 {
-        /*ItemBlockRenderTypes.setRenderLayer(block, ChunkSectionLayer.CUTOUT);
-        *///?}
+        setRenderLayer(() -> {
+            //? if fabric && <= 1.21.5 {
+            /*BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutoutMipped());
+            *///?} else if <= 1.21.5 {
+            /*ItemBlockRenderTypes.setRenderLayer(block, RenderType.cutoutMipped());
+            *///?}
+            //? if fabric && >= 1.21.6 && <= 1.21.9 {
+            /*BlockRenderLayerMap.putBlock(block, ChunkSectionLayer.CUTOUT_MIPPED);
+            *///?} else if >= 1.21.6 && <= 1.21.9 {
+            /*ItemBlockRenderTypes.setRenderLayer(block, ChunkSectionLayer.CUTOUT_MIPPED);
+            *///?}
+            //? if fabric && >= 1.21.11 && <= 1.21.11 {
+            /*BlockRenderLayerMap.putBlock(block, ChunkSectionLayer.CUTOUT);
+            *///?} else if >= 1.21.11 && <= 1.21.11 {
+            /*ItemBlockRenderTypes.setRenderLayer(block, ChunkSectionLayer.CUTOUT);
+            *///?}
+        });
     }
 
     private static void putCutout(Block block) {
         if (!RENDER_LAYERS.add(block)) return;
+        setRenderLayer(() -> {
+            //? if fabric && <= 1.21.5 {
+            /*BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutout());
+            *///?} else if <= 1.21.5 {
+            /*ItemBlockRenderTypes.setRenderLayer(block, RenderType.cutout());
+            *///?}
+            //? if fabric && >= 1.21.6 && <= 1.21.11 {
+            /*BlockRenderLayerMap.putBlock(block, ChunkSectionLayer.CUTOUT);
+            *///?} else if >= 1.21.6 && <= 1.21.11 {
+            /*ItemBlockRenderTypes.setRenderLayer(block, ChunkSectionLayer.CUTOUT);
+            *///?}
+        });
+    }
 
-        //? if fabric && <= 1.21.5 {
-        /*BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutout());
-        *///?} else if <= 1.21.5 {
-        /*ItemBlockRenderTypes.setRenderLayer(block, RenderType.cutout());
-        *///?}
-        //? if fabric && >= 1.21.6 && <= 1.21.11 {
-        /*BlockRenderLayerMap.putBlock(block, ChunkSectionLayer.CUTOUT);
-        *///?} else if >= 1.21.6 && <= 1.21.11 {
-        /*ItemBlockRenderTypes.setRenderLayer(block, ChunkSectionLayer.CUTOUT);
-        *///?}
+    // Forge and NeoForge only accept render layers once client loading has begun, which is later than EBE's setup runs
+    private static synchronized void setRenderLayer(Runnable action) {
+        if (renderLayersReady) action.run();
+        else PENDING_RENDER_LAYERS.add(action);
+    }
+
+    public static synchronized void applyRenderLayers() {
+        renderLayersReady = true;
+        PENDING_RENDER_LAYERS.forEach(Runnable::run);
+        PENDING_RENDER_LAYERS.clear();
     }
 
     public static void setupChests() {

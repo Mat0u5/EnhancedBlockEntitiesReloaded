@@ -8,10 +8,10 @@ import foundationgames.enhancedblockentities.config.EBEConfig;
 import foundationgames.enhancedblockentities.util.EBEUtil;
 import foundationgames.enhancedblockentities.util.ResourceUtil;
 import foundationgames.enhancedblockentities.util.WorldUtil;
-//? if fabric {
-import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-//?}
+import com.google.auto.service.AutoService;
+import net.mat0u5.matlib.MatLib;
+import net.mat0u5.matlib.client.events.ClientLevelEvents;
+import net.mat0u5.matlib.client.services.MultiplatformClientModInitializer;
 //? if fabric && <= 1.21.6 {
 /*import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 *///?}
@@ -32,11 +32,8 @@ import org.apache.logging.log4j.Logger;
 
 import java.util.function.Consumer;
 
-//? if fabric {
-public final class EnhancedBlockEntities implements ClientModInitializer {
-//?} else {
-/*public final class EnhancedBlockEntities {
-*///?}
+@AutoService(MultiplatformClientModInitializer.class)
+public final class EnhancedBlockEntities implements MultiplatformClientModInitializer {
     public static final String ID = "enhancedblockentities";
     public static final String NAMESPACE = "ebe";
     public static final Logger LOG = LogManager.getLogger("Enhanced Block Entities");
@@ -46,16 +43,21 @@ public final class EnhancedBlockEntities implements ClientModInitializer {
 
     public static final String API_V1 = "ebe_v1";
 
-    //? if fabric {
+    @Override
+    public void onRegister() {
+        initClient();
+    }
+
     @Override
     public void onInitializeClient() {
-        initClient();
+        LOG.info("Initializing {} client [{} {}] with MatLib [{}]", ID, MatLib.platform().loader().name(), MatLib.platform().mcVersion(), MatLib.MOD_VERSION);
+        EBESetup.applyRenderLayers();
+        ClientLevelEvents.TICK_ENTITIES.register(WorldUtil.EVENT_LISTENER::onEndTick);
         registerLoaderEvents();
     }
-    //?}
 
     @SuppressWarnings("unchecked")
-    public static void initClient() {
+    private static void initClient() {
         Platform.forEachApiEntrypoint(API_V1, Consumer.class,
                 (modId, init) -> init.accept((Runnable) EnhancedBlockEntities::load));
 
@@ -73,12 +75,6 @@ public final class EnhancedBlockEntities implements ClientModInitializer {
         //? if fabric && <= 1.21.6 {
         /*WorldRenderEvents.END.register(ctx -> SignRenderManager.endFrame());
         *///?}
-        //? if fabric && <= 1.21.11 {
-        /*ClientTickEvents.END_WORLD_TICK.register(WorldUtil.EVENT_LISTENER::onEndTick);
-        *///?}
-        //? if fabric && >= 26.1 {
-        ClientTickEvents.END_LEVEL_TICK.register(WorldUtil.EVENT_LISTENER::onEndTick);
-        //?}
         //? if fabric && >= 1.21.6 && <= 1.21.11 {
         /*SpecialGuiElementRegistry.register(ctx -> new SignGuiElementRenderer(ctx.vertexConsumers()));
         *///?}

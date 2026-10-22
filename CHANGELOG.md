@@ -1,1 +1,2 @@
-Minecraft 26.3 support
+Bug fixes
+Now requires [MatLib](https://modrinth.com/mod/matlib) library mod.

@@ -2,6 +2,8 @@
 
 This is an unofficial port of the original [Enhanced Block Entities mod](https://modrinth.com/mod/ebe), adding support for newer minecraft versions (1.21.5+) as well as Forge and NeoForge!
 
+**This mod requires the MatLib library for >=1.20 versions, you can download it [here](https://modrinth.com/mod/matlib)**.
+
 ## Enhanced Block Entities
 
 EBE is a **100% client side** Minecraft mod which aims to increase the performance of block entity rendering, as well as offer customizability via resource packs. <br/><br/>

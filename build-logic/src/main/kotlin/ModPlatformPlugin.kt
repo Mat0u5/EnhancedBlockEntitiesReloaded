@@ -138,6 +138,13 @@ abstract class ModPlatformPlugin @Inject constructor() : Plugin<Project> {
 				forgeVersionRange.set(mcRange)
 			}
 
+			required.maybeCreate("matlib").apply {
+				modid.set("matlib")
+				versionRange.set(">=${prop("deps.matlib")}")
+				forgeVersionRange.set("[${prop("deps.matlib")},)")
+				slug("matlib")
+			}
+
 			if (isFabric) {
 				required.maybeCreate("java").apply {
 					modid.set("java")
@@ -315,6 +322,8 @@ abstract class ModPlatformPlugin @Inject constructor() : Plugin<Project> {
 				"discord_url" to prop("mod.discord_url"),
 				"dependencies" to dependencies
 			)
+			inputs.properties(props)
+			inputs.property("breaks", breaks)
 
 			when {
 				isFabric -> {
