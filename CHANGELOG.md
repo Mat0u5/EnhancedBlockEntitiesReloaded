@@ -1,2 +1,1 @@
-Bug fixes
-Now requires [MatLib](https://modrinth.com/mod/matlib) library mod.
+Updated to Minecraft 26.4

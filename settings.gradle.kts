@@ -68,14 +68,14 @@ stonecutter {
 		}
 		else if (env("GRADLE_ONLY_IMPORTANT_FABRIC") == "true") {
 			// Main Fabric versions, this is the recommended setting for development
-			match("26.3", "fabric")
-			match("26.2", "fabric")
+			match("26.4", "fabric")
 			match("26.1", "fabric")
 			match("1.21.11", "fabric")
 			match("1.21", "fabric")
 		}
 		else if (env("GRADLE_ONLY_FABRIC") == "true") {
 			// All Fabric versions
+			match("26.4", "fabric")
 			match("26.3", "fabric")
 			match("26.2", "fabric")
 			match("26.1", "fabric")
@@ -113,6 +113,7 @@ stonecutter {
 			match("1.21.4", "forge")
 		}
 		else if (env("GRADLE_ONLY_NEOFORGE") == "true") {
+			match("26.4", "neoforge")
 			match("26.3", "neoforge")
 			match("26.2", "neoforge")
 			match("26.1", "neoforge")
@@ -153,7 +154,9 @@ stonecutter {
 			match("1.14", "fabric")
 			*/
 
+			match("26.4", "fabric", "neoforge")
 			match("26.3", "fabric", "forge", "neoforge")
+			/*
 			match("26.2", "fabric", "forge", "neoforge")
 			match("26.1", "fabric", "forge", "neoforge")
 
@@ -161,23 +164,23 @@ stonecutter {
 			match("1.21.9", "fabric", "forge", "neoforge")
 			match("1.21.6", "fabric", "forge", "neoforge")
 			match("1.21.5", "fabric", "forge", "neoforge")
-			match("1.21.4", "fabric", "forge", "neoforge")
+			match("1.21.4", "fabric", "forge", "neoforge")*/
 		}
 
 		if (env("GRADLE_MULTILOADER") == "true") {
-			vcsVersion = "26.3-fabric"
+			vcsVersion = "26.4-fabric"
 		}
 		else if (env("GRADLE_TEST") == "true") {
-			vcsVersion = "26.3-fabric"
+			vcsVersion = "26.4-fabric"
 		}
 		else if (env("GRADLE_ONLY_FORGE") == "true") {
 			vcsVersion = "26.3-forge"
 		}
 		else if (env("GRADLE_ONLY_NEOFORGE") == "true") {
-			vcsVersion = "26.3-neoforge"
+			vcsVersion = "26.4-neoforge"
 		}
 		else {
-			vcsVersion = "26.3-fabric"
+			vcsVersion = "26.4-fabric"
 		}
 	}
 }
