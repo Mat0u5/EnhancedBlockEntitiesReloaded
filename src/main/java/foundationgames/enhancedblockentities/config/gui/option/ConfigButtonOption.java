@@ -28,13 +28,25 @@ public class ConfigButtonOption {
     }
 
     private record ConfigButtonCallbacks<T>(Screen parent) implements OptionInstance.ValueSet<T> {
-        @Override
         //? if <= 26.1 {
-        /*public Function<OptionInstance<T>, AbstractWidget> createButton(OptionInstance.TooltipSupplier<T> tooltipFactory, Options gameOptions, int x, int y, int width, Consumer<T> changed) {
-        *///?} else {
+        /*@Override
+        public Function<OptionInstance<T>, AbstractWidget> createButton(OptionInstance.TooltipSupplier<T> tooltipFactory, Options gameOptions, int x, int y, int width, Consumer<T> changed) {
+            return (option) -> this.createConfigButton(x, y, width);
+        }
+        *///?} else if <= 26.3 {
+        /*@Override
         public Function<OptionInstance<T>, AbstractWidget> createButton(OptionInstance.TooltipSupplier<T> tooltipFactory, Options gameOptions, int x, int y, int width, OptionInstance.ValueUpdateListener<? super T> changed) {
+            return (option) -> this.createConfigButton(x, y, width);
+        }
+        *///?} else {
+        @Override
+        public OptionInstance.ButtonFactory<T> buttonFactory() {
+            return (option, tooltipFactory, gameOptions, x, y, width, changed) -> this.createConfigButton(x, y, width);
+        }
         //?}
-            return (option) -> Button.builder(Component.translatable("option.ebe.config"), b -> {
+
+        private AbstractWidget createConfigButton(int x, int y, int width) {
+            return Button.builder(Component.translatable("option.ebe.config"), b -> {
                 //? if <= 26.1 {
                 /*Minecraft.getInstance().setScreen(new EBEConfigScreen(parent));
                 *///?} else {

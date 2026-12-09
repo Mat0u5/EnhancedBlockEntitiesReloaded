@@ -569,7 +569,10 @@ public enum EBESetup {;
                 Blocks.CRIMSON_SIGN, Blocks.CRIMSON_WALL_SIGN,
                 Blocks.WARPED_SIGN, Blocks.WARPED_WALL_SIGN,
                 Blocks.BAMBOO_SIGN, Blocks.BAMBOO_WALL_SIGN,
-                Blocks.PALE_OAK_SIGN, Blocks.PALE_OAK_WALL_SIGN
+                Blocks.PALE_OAK_SIGN, Blocks.PALE_OAK_WALL_SIGN,
+                //? if >= 26.3 {
+                Blocks.POPLAR_SIGN, Blocks.POPLAR_WALL_SIGN,
+                //?}
         }) {
             EnhancedBlockEntityRegistry.register(sign, BlockEntityTypes.SIGN, BlockEntityRenderCondition.SIGN,
                     new SignBlockEntityRendererOverride()
@@ -588,7 +591,10 @@ public enum EBESetup {;
                 Blocks.CRIMSON_HANGING_SIGN, Blocks.CRIMSON_WALL_HANGING_SIGN,
                 Blocks.WARPED_HANGING_SIGN, Blocks.WARPED_WALL_HANGING_SIGN,
                 Blocks.BAMBOO_HANGING_SIGN, Blocks.BAMBOO_WALL_HANGING_SIGN,
-                Blocks.PALE_OAK_HANGING_SIGN, Blocks.PALE_OAK_WALL_HANGING_SIGN
+                Blocks.PALE_OAK_HANGING_SIGN, Blocks.PALE_OAK_WALL_HANGING_SIGN,
+                //? if >= 26.3 {
+                Blocks.POPLAR_HANGING_SIGN, Blocks.POPLAR_WALL_HANGING_SIGN,
+                //?}
         }) {
             EnhancedBlockEntityRegistry.register(sign, BlockEntityTypes.HANGING_SIGN, BlockEntityRenderCondition.SIGN,
                     new SignBlockEntityRendererOverride()

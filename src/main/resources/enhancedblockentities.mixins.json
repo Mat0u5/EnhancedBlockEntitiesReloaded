@@ -16,6 +16,7 @@
     "BlockEntityRenderDispatcherMixin",
     "BuiltChunkMixin",
     "ChestBlockEntityMixin",
+    "ConditionalItemModelPropertiesMixin",
     "DecoratedPotBlockEntityMixin",
     "EnderChestBlockEntityMixin",
     "LifecycledResourceManagerImplMixin",

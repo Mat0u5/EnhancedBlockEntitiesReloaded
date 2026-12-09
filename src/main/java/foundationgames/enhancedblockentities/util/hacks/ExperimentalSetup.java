@@ -82,6 +82,9 @@ public enum ExperimentalSetup {;
         ResourceHacks.addSignParticleTexture("warped", "entity/signs/warped", manager, p);
         ResourceHacks.addSignParticleTexture("bamboo", "entity/signs/bamboo", manager, p);
         ResourceHacks.addSignParticleTexture("pale_oak", "entity/signs/pale_oak", manager, p);
+        //? if >= 26.3 {
+        ResourceHacks.addSignParticleTexture("poplar", "entity/signs/poplar", manager, p);
+        //?}
     }
 
     public static void cacheResources(ResourceManager resources) {

@@ -2,12 +2,12 @@ package foundationgames.enhancedblockentities.config.gui.option;
 
 import foundationgames.enhancedblockentities.ReloadType;
 import foundationgames.enhancedblockentities.config.EBEConfig;
+import foundationgames.enhancedblockentities.util.EBEUtil;
 import foundationgames.enhancedblockentities.util.GuiUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -37,7 +37,7 @@ public final class EBEOption {
     public EBEOption(String key, List<String> values, ConfigView config, boolean hasValueComments, TextPalette palette, ReloadType reloadType) {
         this.key = key;
         this.values = values;
-        this.defaultValue = Mth.clamp(values.indexOf(config.configValues.getProperty(key)), 0, values.size());
+        this.defaultValue = EBEUtil.clamp(values.indexOf(config.configValues.getProperty(key)), 0, values.size());
         this.override = config.overrides.get(key);
         this.selected = this.defaultValue;
         this.hasValueComments = hasValueComments;

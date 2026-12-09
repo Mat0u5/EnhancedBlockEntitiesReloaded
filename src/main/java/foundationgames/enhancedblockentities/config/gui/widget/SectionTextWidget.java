@@ -31,8 +31,10 @@ public class SectionTextWidget extends AbstractStringWidget {
     @Override
     //? if <= 1.21.11 {
     /*public void renderWidget(GuiGraphics context, int mouseX, int mouseY, float delta) {
+    *///?} else if <= 26.3 {
+    /*public void extractWidgetRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
     *///?} else {
-    public void extractWidgetRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    public void extractWidgetRenderState(GuiGraphicsExtractor context) {
     //?}
         final int white = 0xFFFFFFFF;
         var font = this.getFont();

@@ -152,8 +152,11 @@ public final class DynamicModelProvidingPlugin {
 //? if >= 1.21.5 {
 //? if fabric {
 import net.fabricmc.fabric.api.client.model.loading.v1.CustomUnbakedBlockStateModel;
-//?} else if neoforge {
+//?} else if neoforge && <= 26.3 {
 /*import net.neoforged.neoforge.client.event.RegisterBlockStateModels;
+*///?} else if neoforge {
+/*import net.neoforged.neoforge.client.registries.NeoForgeClientRegistries;
+import net.neoforged.neoforge.registries.RegisterEvent;
 *///?} else if forge {
 /*import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonObject;
@@ -192,9 +195,13 @@ public final class DynamicModelProvidingPlugin {
     static {
         CustomUnbakedBlockStateModel.register(DynamicUnbakedModel.Unbaked.TYPE_ID, DynamicUnbakedModel.Unbaked.CODEC);
     }
-    //?} else if neoforge {
+    //?} else if neoforge && <= 26.3 {
     /*public static void registerModelType(RegisterBlockStateModels event) {
         event.registerModel(DynamicUnbakedModel.Unbaked.TYPE_ID, DynamicUnbakedModel.Unbaked.CODEC);
+    }
+    *///?} else if neoforge {
+    /*public static void registerModelType(RegisterEvent event) {
+        event.register(NeoForgeClientRegistries.Keys.BLOCK_STATE_MODEL_TYPE, DynamicUnbakedModel.Unbaked.TYPE_ID, () -> DynamicUnbakedModel.Unbaked.CODEC);
     }
     *///?} else if forge {
     /*private static final Map<QuadCollection, BlockStateModel> BAKED = new ConcurrentHashMap<>();

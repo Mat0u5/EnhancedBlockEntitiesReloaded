@@ -90,8 +90,10 @@ public class WidgetRowListWidget extends ContainerObjectSelectionList<WidgetRowL
         *///?} else {
         //? if <= 1.21.11 {
         /*public void renderContent(GuiGraphics context, int mouseX, int mouseY, boolean hovered, float tickDelta) {
+        *///?} else if <= 26.3 {
+        /*public void extractContent(GuiGraphicsExtractor context, int mouseX, int mouseY, boolean hovered, float tickDelta) {
         *///?} else {
-        public void extractContent(GuiGraphicsExtractor context, int mouseX, int mouseY, boolean hovered, float tickDelta) {
+        public void extractContent(GuiGraphicsExtractor context, boolean hovered) {
         //?}
             this.widget.setPosition(this.getContentX() - 3, this.getContentY());
         //?}
@@ -99,8 +101,10 @@ public class WidgetRowListWidget extends ContainerObjectSelectionList<WidgetRowL
 
             //? if <= 1.21.11 {
             /*this.widget.visitWidgets(c -> c.render(context, mouseX, mouseY, tickDelta));
+            *///?} else if <= 26.3 {
+            /*this.widget.visitWidgets(c -> c.extractRenderState(context, mouseX, mouseY, tickDelta));
             *///?} else {
-            this.widget.visitWidgets(c -> c.extractRenderState(context, mouseX, mouseY, tickDelta));
+            this.widget.visitWidgets(c -> c.extractRenderState(context));
             //?}
         }
     }

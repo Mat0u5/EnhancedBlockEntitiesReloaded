@@ -255,6 +255,10 @@ public enum EBEUtil {;
                 ("org.quiltmc.qsl.resource.loader.api.GroupResourcePack$Wrapped".equals(pack.getClass().getName()));
     }
 
+    public static int clamp(int value, int min, int max) {
+        return value < min ? min : Math.min(value, max);
+    }
+
     public static Identifier id(String path) {
         return Identifier.fromNamespaceAndPath(EnhancedBlockEntities.NAMESPACE, path);
     }

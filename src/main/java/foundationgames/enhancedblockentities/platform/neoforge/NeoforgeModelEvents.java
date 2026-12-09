@@ -9,7 +9,11 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.event.RegisterBlockStateModels;
+//? if <= 26.3 {
+/^import net.neoforged.neoforge.client.event.RegisterBlockStateModels;
+^///?} else {
+import net.neoforged.neoforge.registries.RegisterEvent;
+//?}
 
 @EventBusSubscriber(modid = Main.MOD_ID, value = Dist.CLIENT)
 public final class NeoforgeModelEvents {
@@ -18,7 +22,11 @@ public final class NeoforgeModelEvents {
 	}
 
 	@SubscribeEvent
-	public static void registerModelType(RegisterBlockStateModels event) {
+	//? if <= 26.3 {
+	/^public static void registerModelType(RegisterBlockStateModels event) {
+	^///?} else {
+	public static void registerModelType(RegisterEvent event) {
+	//?}
 		DynamicModelProvidingPlugin.registerModelType(event);
 	}
 

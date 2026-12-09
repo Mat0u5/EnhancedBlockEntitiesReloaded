@@ -54,6 +54,8 @@ stonecutter {
 
 		if (env("GRADLE_MULTILOADER") == "true") {
 			// Ported range, all three loaders
+			match("26.4", "fabric", "neoforge")
+			match("26.3", "fabric", "forge", "neoforge")
 			match("26.2", "fabric", "forge", "neoforge")
 			match("26.1", "fabric", "forge", "neoforge")
 
@@ -155,8 +157,8 @@ stonecutter {
 			*/
 
 			match("26.4", "fabric", "neoforge")
-			match("26.3", "fabric", "forge", "neoforge")
-			/*
+			/*match("26.3", "fabric", "forge", "neoforge")
+
 			match("26.2", "fabric", "forge", "neoforge")
 			match("26.1", "fabric", "forge", "neoforge")
 

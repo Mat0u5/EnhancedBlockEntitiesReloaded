@@ -7,7 +7,6 @@ import foundationgames.enhancedblockentities.util.duck.AppearanceStateHolder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 //? if <= 1.21.11 {
 /*import net.minecraft.world.level.BlockAndTintGetter;
@@ -83,6 +82,6 @@ public class DecoratedPotModelSelector extends ModelSelector {
     }
 
     private int patternIndex(ResourceKey<DecoratedPotPattern> patternKey, int max) {
-        return Mth.clamp(this.potteryPatterns.indexOf(patternKey), 0, max - 1);
+        return EBEUtil.clamp(this.potteryPatterns.indexOf(patternKey), 0, max - 1);
     }
 }

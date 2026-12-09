@@ -26,7 +26,9 @@ import foundationgames.enhancedblockentities.client.render.gui.SignGuiElementRen
 //?}
 import foundationgames.enhancedblockentities.platform.Platform;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties;
+//? if <= 26.3 {
+/*import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties;
+*///?}
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -61,7 +63,9 @@ public final class EnhancedBlockEntities implements MultiplatformClientModInitia
         Platform.forEachApiEntrypoint(API_V1, Consumer.class,
                 (modId, init) -> init.accept((Runnable) EnhancedBlockEntities::load));
 
-        ConditionalItemModelProperties.ID_MAPPER.put(EBEUtil.id("ebe_is_christmas"), EBEIsChristmasProperty.CODEC);
+        //? if <= 26.3 {
+        /*ConditionalItemModelProperties.ID_MAPPER.put(EBEUtil.id("ebe_is_christmas"), EBEIsChristmasProperty.CODEC);
+        *///?}
 
         ModelIdentifiers.init();
         EBESetup.setupResourceProviders();

@@ -113,8 +113,13 @@ public class EBEConfigScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    //? if <= 26.3 {
+    /*public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
         super.extractRenderState(context, mouseX, mouseY, delta);
+    *///?} else {
+    public void extractRenderState(GuiGraphicsExtractor context) {
+        super.extractRenderState(context);
+    //?}
 
         context.centeredText(this.font, this.title, (int)(this.width * 0.5), 8, 0xFFFFFFFF);
         context.centeredText(this.font, HOLD_SHIFT, (int)(this.width * 0.5), 21, 0xFFFFFFFF);
