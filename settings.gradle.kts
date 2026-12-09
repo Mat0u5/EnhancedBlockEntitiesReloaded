@@ -157,7 +157,7 @@ stonecutter {
 			*/
 
 			match("26.4", "fabric", "neoforge")
-			/*match("26.3", "fabric", "forge", "neoforge")
+			match("26.3", "fabric", "forge", "neoforge")
 
 			match("26.2", "fabric", "forge", "neoforge")
 			match("26.1", "fabric", "forge", "neoforge")
@@ -166,7 +166,7 @@ stonecutter {
 			match("1.21.9", "fabric", "forge", "neoforge")
 			match("1.21.6", "fabric", "forge", "neoforge")
 			match("1.21.5", "fabric", "forge", "neoforge")
-			match("1.21.4", "fabric", "forge", "neoforge")*/
+			match("1.21.4", "fabric", "forge", "neoforge")
 		}
 
 		if (env("GRADLE_MULTILOADER") == "true") {
