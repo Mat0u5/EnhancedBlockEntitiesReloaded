@@ -54,7 +54,7 @@ stonecutter {
 
 		if (env("GRADLE_MULTILOADER") == "true") {
 			// Ported range, all three loaders
-			match("26.4", "fabric", "neoforge")
+			match("26.4", "fabric", "forge", "neoforge")
 			match("26.3", "fabric", "forge", "neoforge")
 			match("26.2", "fabric", "forge", "neoforge")
 			match("26.1", "fabric", "forge", "neoforge")
@@ -104,6 +104,7 @@ stonecutter {
 			match("1.14", "fabric")
 		}
 		else if (env("GRADLE_ONLY_FORGE") == "true") {
+			match("26.4", "forge")
 			match("26.3", "forge")
 			match("26.2", "forge")
 			match("26.1", "forge")
@@ -156,7 +157,7 @@ stonecutter {
 			match("1.14", "fabric")
 			*/
 
-			match("26.4", "fabric", "neoforge")
+			match("26.4", "fabric", "forge", "neoforge")
 			match("26.3", "fabric", "forge", "neoforge")
 
 			match("26.2", "fabric", "forge", "neoforge")
@@ -176,7 +177,7 @@ stonecutter {
 			vcsVersion = "26.4-fabric"
 		}
 		else if (env("GRADLE_ONLY_FORGE") == "true") {
-			vcsVersion = "26.3-forge"
+			vcsVersion = "26.4-forge"
 		}
 		else if (env("GRADLE_ONLY_NEOFORGE") == "true") {
 			vcsVersion = "26.4-neoforge"
